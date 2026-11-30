@@ -1,0 +1,288 @@
+.home-hero {
+  background: radial-gradient(ellipse at 79% 43%, #2b2117, transparent 56%), #0b0908;
+}
+
+.home-hero .site-header {
+  position: relative;
+}
+
+.home-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(30px, 5vw, 88px);
+  width: min(100%, 1570px);
+  margin-inline: auto;
+  padding: clamp(40px, 6vw, 96px) clamp(32px, 6vw, 104px);
+}
+
+.home-hero-copy h1,
+.home-visit h2,
+.home-contact h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: .98;
+}
+
+.home-hero-copy h1 {
+  font-size: clamp(48px, 5.1vw, 81px);
+}
+
+.home-hero-copy h1 em {
+  display: block;
+  color: var(--gold);
+  font-style: normal;
+}
+
+.home-tagline {
+  margin: 0 0 18px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.home-intro {
+  max-width: 47ch;
+  margin: 20px 0 0;
+  color: #e5dcd0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.home-dentist-link {
+  width: fit-content;
+  display: inline-block;
+  margin-top: 10px;
+  color: #e5dcd0;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.home-intro-offer {
+  display: grid;
+  gap: 6px;
+  margin: 22px 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.home-intro-offer a {
+  width: fit-content;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.home-intro-offer strong {
+  margin-inline-start: 6px;
+}
+
+.home-intro-offer span {
+  color: #d5cbbd;
+}
+
+.home-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 10px;
+}
+
+.home-hero-links a,
+.home-partners a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.home-reception {
+  margin: 0;
+}
+
+.home-reception img {
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(200, 157, 82, .45);
+}
+
+.home-reception figcaption {
+  margin-top: 12px;
+  color: #d5cbbd;
+  font-size: 12px;
+}
+
+.editorial-site .treatment-band-label {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.editorial-site .treatment-item {
+  min-height: 112px;
+  grid-template-rows: 1fr auto;
+}
+
+.home-visit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(34px, 6vw, 94px);
+  padding: clamp(50px, 7vw, 100px) clamp(32px, 7vw, 112px);
+  background: var(--cream);
+  color: #1a140e;
+}
+
+.home-visit h2,
+.home-contact h2 {
+  font-size: clamp(42px, 5.5vw, 76px);
+}
+
+.home-visit p {
+  max-width: 52ch;
+  margin: 14px 0 0;
+  color: #493f34;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.home-visit .button {
+  margin-top: 24px;
+}
+
+.home-visit-details {
+  display: grid;
+  gap: 20px;
+  border-inline-start: 1px solid #d6c8b6;
+  padding-inline-start: clamp(24px, 4vw, 60px);
+}
+
+.home-visit-details h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.home-visit-details p {
+  margin-top: 4px;
+}
+
+.home-visit-details a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: #744a17;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.home-travel.us-section {
+  min-height: 0;
+  background: linear-gradient(120deg, #100d0a, #1c1510 60%, #0b0908);
+}
+
+.home-travel .us-copy {
+  min-height: 0;
+  padding: clamp(48px, 7vw, 96px) clamp(32px, 7vw, 112px);
+}
+
+.home-travel .us-copy .kicker {
+  margin: 0 0 22px;
+  color: var(--gold);
+}
+
+.home-travel .us-copy h2 {
+  font-size: clamp(52px, 6.6vw, 102px);
+  line-height: .92;
+}
+
+.home-travel .fact-grid {
+  padding-block: clamp(30px, 5vw, 72px);
+}
+
+.home-travel .fact-grid p {
+  color: #d5cbbd;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.home-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: clamp(46px, 6vw, 88px) clamp(32px, 7vw, 112px);
+  border-top: 1px solid var(--line);
+}
+
+.home-contact .button-row {
+  margin-top: 20px;
+}
+
+.home-partners {
+  display: grid;
+}
+
+@media (max-width: 860px) {
+  .home-hero-layout,
+  .home-visit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-hero-layout {
+    gap: 24px;
+  }
+
+  .home-reception {
+    max-width: 700px;
+  }
+
+  .home-visit-details {
+    border-inline-start: 0;
+    border-top: 1px solid #d6c8b6;
+    padding: 24px 0 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-hero-layout,
+  .home-visit,
+  .home-travel .us-copy,
+  .home-contact {
+    padding-inline: 20px;
+  }
+
+  .home-hero-layout {
+    padding-block: 30px;
+  }
+
+  .home-hero-copy h1 {
+    font-size: clamp(40px, 9.25vw, 52px);
+  }
+
+  .home-hero .button,
+  .home-contact .button {
+    padding-inline: 12px;
+    gap: 7px;
+    letter-spacing: .08em;
+  }
+
+  .editorial-site .treatment-item {
+    min-height: 70px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+  }
+}

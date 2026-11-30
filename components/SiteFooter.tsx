@@ -1,17 +1,16 @@
 import Link from 'next/link';
 
-type Language = 'en' | 'es';
+import { booking, clinicPhone, clinicPhoneHref, type Language } from '@/lib/clinic';
 
 const logoUrl = 'https://framerusercontent.com/images/KKpZfPwzmZcT7F6ex8PXATYkw4.png?height=450&width=800';
 
 export function SiteFooter({ language = 'en' }: { language?: Language }) {
-  const whatsapp = language === 'es'
-    ? 'https://wa.me/526648816589?text=Hola%20NONE32%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta.'
-    : 'https://wa.me/526648816589?text=Hello%20NONE32%2C%20I%27d%20like%20to%20schedule%20a%20consultation.';
+  const book = booking[language];
 
   const nav = language === 'es'
     ? [
         ['Inicio', '/es#home'],
+        ['Primera visita', '/es#first-visit'],
         ['Tratamientos', '/es#treatments'],
         ['Nuestra clínica', '/es#clinic'],
         ['Pacientes de EE.UU.', '/es#us-patients'],
@@ -22,6 +21,7 @@ export function SiteFooter({ language = 'en' }: { language?: Language }) {
       ] as const
     : [
         ['Home', '/#home'],
+        ['First Visit', '/#first-visit'],
         ['Treatments', '/#treatments'],
         ['Our clinic', '/#clinic'],
         ['U.S. patients', '/#us-patients'],
@@ -40,12 +40,12 @@ export function SiteFooter({ language = 'en' }: { language?: Language }) {
         <div className="footer-address">
           <strong>TIJUANA, MX</strong>
           <span>Leona Vicario 1452, Interior 21B · Zona Río</span>
-          <a href="tel:+526648816589">+52 664 881 6589</a>
+          <a href={clinicPhoneHref}>{clinicPhone}</a>
         </div>
       </div>
       <div className="footer-action">
-        <a href={whatsapp} aria-label={language === 'es' ? 'Agenda tu cita' : 'Book your appointment'}>
-          {language === 'es' ? <>AGENDA TU<br />CITA</> : <>BOOK YOUR<br />APPOINTMENT</>} <span>→</span>
+        <a href={book.url} aria-label={book.button}>
+          {language === 'es' ? <>AGENDA POR<br />WHATSAPP</> : <>BOOK ON<br />WHATSAPP</>} <span>→</span>
         </a>
       </div>
       <nav className="footer-nav" aria-label={language === 'es' ? 'Navegación de pie de página' : 'Footer navigation'}>

@@ -6,7 +6,8 @@ export const metadata: Metadata = {
   description:
     'NONE32 is a bilingual dental clinic in Tijuana, Baja California serving local and U.S. patients with dental implants, full-arch rehabilitation, crowns, veneers and general dentistry.',
   alternates: {
-    canonical: 'https://none32.com/'
+    canonical: 'https://none32.com/',
+    languages: { en: '/', es: '/es' }
   },
   openGraph: {
     title: 'NONE32 | Dental Clinic in Tijuana, Mexico',
