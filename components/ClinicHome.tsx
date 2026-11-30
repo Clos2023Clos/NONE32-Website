@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import heroSrc from '@/lib/hero-live';
 import {
   booking, clinicAddress, clinicPhoneHref, directionsUrl, firstVisitIncludes,
   publicPrices, reviewsUrl, type Language
@@ -10,8 +11,9 @@ import { treatmentPagesEs } from '@/lib/treatments-es';
 
 const copy = {
   en: {
-    headline: ['Bilingual dental care', 'in Zona Río, Tijuana'],
-    intro: 'See a dentist in English or Spanish. We’ll explain your options, costs and expected visits before treatment.',
+    headline: ['More than', 'a ', 'smile.'],
+    positioning: 'Bilingual dental care in Zona Río, Tijuana',
+    intro: 'Our team will explain your options, costs and expected visits before treatment.',
     photoAlt: 'NONE32 reception at Centro Río Médica in Zona Río, Tijuana',
     call: 'Call the clinic',
     reviews: 'Read our Google reviews',
@@ -21,9 +23,12 @@ const copy = {
     hoursTitle: 'Clinic hours · Tijuana time',
     hours: 'Monday–Saturday, 9 a.m.–5 p.m.',
     sunday: 'Sunday by appointment only.',
-    location: 'Find the clinic',
     directions: 'Get directions',
-    dentist: 'Dentist and owner of NONE32',
+    visitDetails: 'See hours and directions',
+    team: 'The NONE32 team',
+    clinicKicker: 'Our clinic · Zona Río',
+    clinicTitle: ['A space for', 'your well-being.'],
+    clinicStatement: ['Bilingual care.', 'Zona Río, Tijuana.'],
     usLink: 'Visiting from the U.S.?',
     usKicker: 'For U.S. patients',
     usTitle: ['San Diego', 'to Tijuana.'],
@@ -34,13 +39,16 @@ const copy = {
       ['Planning your visits', 'If you already have dental records, tell reception when you book. Ask which appointments can be combined before you make travel plans.'],
       ['U.S. PPO paperwork', 'You pay NONE32 directly. For eligible plans, we can prepare the paperwork for you to submit an out-of-network claim. Your insurer determines your reimbursement.']
     ],
-    contact: 'Questions before you book?',
+    contact: ['Starts ', 'here.'],
     partners: 'NONE32 Partner Network',
+    partnerTitle: ['A resource', 'for hotels', 'and guests.'],
+    partnerIntro: 'Hotels and local businesses can give guests direct access to a nearby bilingual dental team.',
     partnerEmail: 'Contact our partnerships team'
   },
   es: {
-    headline: ['Tu dentista en', 'Zona Río, Tijuana'],
-    intro: 'Desde tu primera visita, te explicamos tus opciones, el costo y cuántas citas podrías necesitar.',
+    headline: ['Más que', 'una ', 'sonrisa.'],
+    positioning: 'Atención dental en Zona Río, Tijuana',
+    intro: 'Nuestro equipo te explica tus opciones, el costo y cuántas citas podrías necesitar.',
     photoAlt: 'Recepción de NONE32 en Centro Río Médica, Zona Río, Tijuana',
     call: 'Llama a la clínica',
     reviews: 'Lee nuestras reseñas en Google',
@@ -50,9 +58,12 @@ const copy = {
     hoursTitle: 'Horario de atención · Hora de Tijuana',
     hours: 'Lunes a sábado, de 9 a. m. a 5 p. m.',
     sunday: 'Domingos solo con cita.',
-    location: 'Cómo llegar a la clínica',
     directions: 'Cómo llegar',
-    dentist: 'Dentista y propietario de NONE32',
+    visitDetails: 'Consulta el horario y cómo llegar',
+    team: 'El equipo de NONE32',
+    clinicKicker: 'Nuestra clínica · Zona Río',
+    clinicTitle: ['Un espacio para', 'tu bienestar.'],
+    clinicStatement: ['Atención bilingüe.', 'Zona Río, Tijuana.'],
     usLink: '¿Vienes de EE. UU.?',
     usKicker: 'Para pacientes de EE. UU.',
     usTitle: ['De San Diego', 'a Tijuana.'],
@@ -63,8 +74,10 @@ const copy = {
       ['Planea tus citas', 'Si ya tienes estudios dentales, avísanos al agendar. Pregunta qué citas se pueden combinar antes de planear tu viaje.'],
       ['Documentación para tu seguro PPO', 'El pago se hace directamente a NONE32. Si tu plan es elegible, podemos preparar los documentos para que solicites el reembolso fuera de red. Tu aseguradora determina el reembolso.']
     ],
-    contact: '¿Tienes dudas antes de agendar?',
+    contact: ['Empieza ', 'aquí.'],
     partners: 'Red de socios NONE32',
+    partnerTitle: ['Un recurso', 'para hoteles', 'y huéspedes.'],
+    partnerIntro: 'Los hoteles y negocios locales pueden conectar a sus huéspedes con un equipo dental bilingüe cercano.',
     partnerEmail: 'Contacta a nuestro equipo de alianzas'
   }
 } as const;
@@ -99,50 +112,37 @@ export function ClinicHome({ language }: { language: Language }) {
     medicalSpecialty: 'Dentistry'
   };
 
-  const travel = (
-    <section id="us-patients" className="home-travel us-section" aria-labelledby="us-title">
-      <div className="us-copy">
-        <p className="kicker">{text.usKicker}</p>
-        <h2 id="us-title">{text.usTitle[0]}<br /><em>{text.usTitle[1]}</em></h2>
-        <p>{text.usIntro}</p>
-        <a className="button button-gold" href={book.url}>{book.button} <span aria-hidden="true">→</span></a>
-      </div>
-      <div className="fact-grid">
-        {text.usFacts.map(([title, description]) => (
-          <div key={title}><strong>{title}</strong><p>{description}</p></div>
-        ))}
-      </div>
-    </section>
-  );
-
   return (
     <main className="editorial-site" lang={language}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicSchema) }} />
-      <section id="home" className="home-hero" aria-labelledby="home-title">
+
+      <section id="home" className="hero" aria-labelledby="home-title">
         <SiteHeader language={language} />
-        <div className="home-hero-layout">
-          <div className="home-hero-copy">
-            <p className="home-tagline" lang="en">We get it. We got you.</p>
-            <h1 id="home-title">{text.headline[0]} <em>{text.headline[1]}</em></h1>
-            <p className="home-intro">{text.intro}</p>
-            <a className="home-dentist-link" href="#clinic">Dr. Carlos Hernández</a>
-            <p className="home-intro-offer">
-              <a href="#first-visit">{firstVisitLabel[language]} <strong>{publicPrices.firstVisit}</strong></a>
-              <span>{firstVisitIncludes[language]}</span>
-            </p>
-            <div className="button-row">
-              <a className="button button-gold" href={book.url}>{book.button} <span aria-hidden="true">→</span></a>
-              <a className="button button-clear" href={clinicPhoneHref}>{text.call}</a>
-            </div>
-            <div className="home-hero-links">
-              <a href={reviewsUrl} target="_blank" rel="noreferrer">{text.reviews} <span aria-hidden="true">↗</span></a>
-              {language === 'en' && <a href="#us-patients">{text.usLink} <span aria-hidden="true">↓</span></a>}
-            </div>
+        <img
+          src={heroSrc}
+          alt=""
+          className="hero-image hero-image-selected"
+          fetchPriority="high"
+          decoding="async"
+        />
+        <div className="hero-overlay" />
+        <div className="hero-copy">
+          <p className="kicker">{text.positioning}</p>
+          <h1 id="home-title">{text.headline[0]}<br />{text.headline[1]}<em>{text.headline[2]}</em></h1>
+          <p className="hero-description">{text.intro}</p>
+          <p className="hero-first-visit">
+            <a href="#first-visit">{firstVisitLabel[language]} <strong>{publicPrices.firstVisit}</strong></a>
+            <span>{firstVisitIncludes[language]}</span>
+          </p>
+          <div className="button-row">
+            <a className="button button-gold" href={book.url}>{book.button} <span aria-hidden="true">→</span></a>
+            <a className="button button-clear" href={clinicPhoneHref}>{text.call}</a>
           </div>
-          <figure className="home-reception">
-            <img src="/assets/none32-reception.webp" alt={text.photoAlt} width="700" height="394" fetchPriority="high" />
-            <figcaption>Centro Río Médica · NONE32</figcaption>
-          </figure>
+          <div className="hero-patient-links">
+            <a href={reviewsUrl} target="_blank" rel="noreferrer">{text.reviews} <span aria-hidden="true">↗</span></a>
+            {language === 'en' && <a href="#us-patients">{text.usLink} <span aria-hidden="true">↓</span></a>}
+          </div>
+          <p className="signature" lang="en">WE GET IT.<br />WE GOT YOU.</p>
         </div>
       </section>
 
@@ -158,43 +158,74 @@ export function ClinicHome({ language }: { language: Language }) {
         </div>
       </section>
 
-      <section id="first-visit" className="home-visit" aria-labelledby="first-visit-title">
-        <div>
-          <h2 id="first-visit-title">{text.firstVisit}</h2>
-          <p><strong>{publicPrices.firstVisit}</strong> · {firstVisitIncludes[language]}</p>
-          <p>{text.arrival}</p>
-          <a className="button button-gold" href={book.url}>{book.button} <span aria-hidden="true">→</span></a>
+      <section id="clinic" className="clinic-grid" aria-labelledby="clinic-title">
+        <div className="clinic-copy">
+          <p className="kicker gold">{text.clinicKicker}</p>
+          <h2 id="clinic-title">{text.clinicTitle[0]}<br />{text.clinicTitle[1]}</h2>
+          <div id="first-visit" className="clinic-visit">
+            <h3>{text.firstVisit}</h3>
+            <p><strong>{publicPrices.firstVisit}</strong> · {firstVisitIncludes[language]}</p>
+            <p>{text.arrival} <a href="#contact">{text.visitDetails}</a>.</p>
+            <a className="text-link dark-link" href={book.url}>{book.button} <span aria-hidden="true">→</span></a>
+          </div>
         </div>
-        <div id="clinic" className="home-visit-details">
-          <div>
-            <h3>Dr. Carlos Hernández</h3>
-            <p>{text.dentist}</p>
-          </div>
-          <div>
-            <h3>{text.hoursTitle}</h3>
-            <p>{text.hours}<br />{text.sunday}</p>
-          </div>
-          <div>
-            <h3>{text.location}</h3>
-            <p>Centro Río Médica<br />{clinicAddress}</p>
-            <a href={directionsUrl} target="_blank" rel="noreferrer">{text.directions} <span aria-hidden="true">↗</span></a>
-          </div>
+        <div className="clinic-photo">
+          <img
+            src="/assets/none32-reception.webp"
+            alt={text.photoAlt}
+            className="photo-cover evening-photo"
+            width="700"
+            height="394"
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="clinic-photo-overlay" />
+        </div>
+        <div className="clinic-statement">
+          <span>{text.team}<br />{text.clinicStatement[0]}<br />{text.clinicStatement[1]}</span>
+          <i />
         </div>
       </section>
 
-      {travel}
+      <section id="us-patients" className="us-section" aria-labelledby="us-title">
+        <div className="us-copy">
+          <p className="kicker gold">{text.usKicker}</p>
+          <h2 id="us-title">{text.usTitle[0]}<br /><em>{text.usTitle[1]}</em></h2>
+          <p>{text.usIntro}</p>
+          <a className="button button-gold" href={book.url}>{book.button} <span aria-hidden="true">→</span></a>
+        </div>
+        <div className="fact-grid">
+          {text.usFacts.map(([title, description]) => (
+            <div key={title}><strong>{title}</strong><p>{description}</p></div>
+          ))}
+        </div>
+      </section>
 
-      <section id="contact" className="home-contact" aria-labelledby="contact-title">
+      <section className="answers-section partner-home" aria-labelledby="partner-home-title">
+        <div className="answers-heading">
+          <p className="kicker gold">{text.partners}</p>
+          <h2 id="partner-home-title">{text.partnerTitle[0]}<br />{text.partnerTitle[1]}<br />{text.partnerTitle[2]}</h2>
+        </div>
+        <div className="answers-list">
+          <p>{text.partnerIntro}</p>
+          <Link href={prefix + '/partners'}><span>{text.partners}</span><b aria-hidden="true">→</b></Link>
+          <a href="mailto:partnersofnone32@gmail.com"><span>{text.partnerEmail}</span><b aria-hidden="true">→</b></a>
+        </div>
+      </section>
+
+      <section id="contact" className="closing-section" aria-labelledby="contact-title">
         <div>
-          <h2 id="contact-title">{text.contact}</h2>
-          <div className="button-row">
-            <a className="button button-gold" href={book.url}>{book.button} <span aria-hidden="true">→</span></a>
-            <a className="button button-clear" href={clinicPhoneHref}>{text.call}</a>
+          <p className="kicker gold">{text.team} · Tijuana</p>
+          <h2 id="contact-title">{text.contact[0]}<em>{text.contact[1]}</em></h2>
+          <div className="clinic-contact-details">
+            <p>Centro Río Médica<br />{clinicAddress}</p>
+            <p><strong>{text.hoursTitle}</strong><br />{text.hours}<br />{text.sunday}</p>
+            <a href={directionsUrl} target="_blank" rel="noreferrer">{text.directions} <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div className="home-partners">
-          <Link href={prefix + '/partners'}>{text.partners} <span aria-hidden="true">→</span></Link>
-          <a href="mailto:partnersofnone32@gmail.com">{text.partnerEmail}</a>
+        <div className="button-row closing-buttons">
+          <a className="button button-gold" href={book.url}>{book.button} <span aria-hidden="true">→</span></a>
+          <a className="button button-clear" href={clinicPhoneHref}>{text.call}</a>
         </div>
       </section>
 
