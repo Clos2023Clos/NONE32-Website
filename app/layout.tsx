@@ -50,6 +50,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${bodoni.variable} ${montserrat.variable}`}>
+      <head>
+        <meta name="business-profile-verification" content="tzbjhI2OLtm-WwRMIvY9HlehIiUmD-gqGK6Ni8LLYBk" />
+      </head>
       <body>{children}</body>
     </html>
   );
