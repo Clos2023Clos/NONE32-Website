@@ -17,10 +17,17 @@ export const booking = {
   }
 };
 
+// Official 2027 fees in USD, per crown. Both languages use the same amounts.
+export const crownMaterials = [
+  { en: 'Porcelain fused to metal (PFM)', es: 'Porcelana sobre metal (PFM)', usd: 495 },
+  { en: 'Porcelain', es: 'Porcelana', usd: 550 },
+  { en: 'Zirconia', es: 'Zirconia', usd: 650 }
+] as const;
+
 export const publicPrices = {
   firstVisit: '$121 USD',
   implant: '$1,900 USD',
-  crown: '$650 USD',
+  crown: `$${Math.min(...crownMaterials.map(material => material.usd))} USD`,
   veneer: '$650 USD'
 };
 

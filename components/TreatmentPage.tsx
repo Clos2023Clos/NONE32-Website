@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { clinicPhoneHref, firstVisitIncludes, publicPrices, reviewsUrl } from '@/lib/clinic';
+import { CrownFees } from '@/components/CrownFees';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ProcedureVisual } from '@/components/ProcedureVisual';
@@ -34,7 +35,21 @@ export function TreatmentPage({ data }: { data: TreatmentPageData }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     <section className="treatment-hero"><SiteHeader localizedPaths={{ en: '/treatments/' + data.slug, es: '/es/treatments/' + data.slug }} /><div className="treatment-hero-grid"><div className="treatment-hero-copy"><p className="kicker gold">{data.number} · NONE32 TREATMENT GUIDE</p><h1>{data.displayTitle.split('\n').map((line,index)=><span key={line}>{line}{index===0&&<br />}</span>)}</h1><p className="treatment-dek">{data.dek}</p><div className="button-row"><a className="button button-gold" href={whatsapp}>Start on WhatsApp <span>→</span></a><a className="button button-clear" href={clinicPhoneHref}>Call the clinic</a><Link className="button button-clear" href="/#treatments">All treatments</Link></div>{conversion&&<p className="treatment-response-note">Have X-rays, a scan or an existing treatment plan? Send it with your message.</p>}</div><ProcedureVisual type={data.visual} /></div><div className="treatment-facts">{data.heroFacts.map(fact=><div key={fact.label}><span>{fact.label}</span><strong>{fact.value}</strong></div>)}</div></section>
 
-    {price&&<section className="treatment-price-strip"><div><p className="kicker gold">{price.label}</p>{data.slug !== 'general-dentistry-tijuana' && <span className="starting-at">Starting at</span>}<strong>{price.price}</strong></div><div><p>{price.detail}</p>{price.note && <small>{price.note}</small>}<a className="button button-gold" href={whatsapp}>Ask about your case <span>→</span></a></div></section>}
+    {price && (
+      <section className="treatment-price-strip">
+        <div>
+          <p className="kicker gold">{price.label}</p>
+          {data.slug !== 'general-dentistry-tijuana' && <span className="starting-at">Starting at</span>}
+          <strong>{price.price}</strong>
+          {data.slug === 'dental-crowns-tijuana' && <CrownFees language="en" />}
+        </div>
+        <div>
+          <p>{price.detail}</p>
+          {price.note && <small>{price.note}</small>}
+          <a className="button button-gold" href={whatsapp}>Ask about your case <span>→</span></a>
+        </div>
+      </section>
+    )}
 
     {conversion&&<section className="conversion-panel"><div><p className="kicker gold">{conversion.eyebrow}</p><h2>{conversion.headline}</h2><p>{conversion.body}</p></div><div className="conversion-actions"><div className="conversion-bullets">{conversion.bullets.map(bullet=><span key={bullet}>+ {bullet}</span>)}</div><a className="button button-gold" href={whatsapp}>Tell us about your case <span>→</span></a></div></section>}
 
