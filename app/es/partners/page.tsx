@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -52,12 +51,13 @@ export default function PartnersPage() {
 
       <section className={styles.hero}>
         <SiteHeader language="es" />
-        <Image
-          src="/assets/clinic-evening-hq.webp"
+        <img
+          src="/assets/none32-reception.webp"
           alt="Clínica dental NONE32 en Zona Río, Tijuana"
-          fill
-          priority
-          sizes="100vw"
+          width={700}
+          height={394}
+          fetchPriority="high"
+          decoding="async"
           className={styles.heroImage}
         />
         <div className={styles.heroShade} />
@@ -132,11 +132,13 @@ export default function PartnersPage() {
 
       <section className={styles.useCases}>
         <div className={styles.photoPanel}>
-          <Image
-            src="/assets/clinic-real.webp"
+          <img
+            src="/assets/clinic-staff-original.webp"
             alt="Área de recepción real de NONE32 en Tijuana"
-            fill
-            sizes="(max-width: 800px) 100vw, 50vw"
+            width={640}
+            height={853}
+            loading="lazy"
+            decoding="async"
             className={styles.photo}
           />
         </div>

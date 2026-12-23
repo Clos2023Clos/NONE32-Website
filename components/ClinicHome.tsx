@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
-import heroSrc from '@/lib/hero-live';
+import '@/app/hero-selected.css';
+import '@/app/home.css';
 import {
   booking, clinicAddress, clinicPhoneHref, directionsUrl, firstVisitIncludes,
   publicPrices, reviewsUrl, type Language
@@ -119,7 +120,9 @@ export function ClinicHome({ language }: { language: Language }) {
       <section id="home" className="hero" aria-labelledby="home-title">
         <SiteHeader language={language} />
         <img
-          src={heroSrc}
+          src="/assets/hero-5d72c64ee39a.webp"
+          width={2172}
+          height={724}
           alt=""
           className="hero-image hero-image-selected"
           fetchPriority="high"
@@ -150,7 +153,7 @@ export function ClinicHome({ language }: { language: Language }) {
         <h2 className="treatment-band-label" id="treatment-title">{text.treatments}</h2>
         <div className="treatment-items">
           {treatmentSlugs.map((slug) => (
-            <Link key={slug} href={prefix + '/treatments/' + slug} className="treatment-item">
+            <Link prefetch={false} key={slug} href={prefix + '/treatments/' + slug} className="treatment-item">
               <strong>{treatments[slug].navLabel}</strong>
               <b aria-hidden="true">↗</b>
             </Link>
@@ -208,7 +211,7 @@ export function ClinicHome({ language }: { language: Language }) {
         </div>
         <div className="answers-list">
           <p>{text.partnerIntro}</p>
-          <Link href={prefix + '/partners'}><span>{text.partners}</span><b aria-hidden="true">→</b></Link>
+          <Link prefetch={false} href={prefix + '/partners'}><span>{text.partners}</span><b aria-hidden="true">→</b></Link>
           <a href="mailto:partnersofnone32@gmail.com"><span>{text.partnerEmail}</span><b aria-hidden="true">→</b></a>
         </div>
       </section>

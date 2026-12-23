@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
 import { Bodoni_Moda, Montserrat } from 'next/font/google';
 import './globals.css';
-import './hero-selected.css';
-import './treatments.css';
-import './home.css';
 
 const bodoni = Bodoni_Moda({
   subsets: ['latin'],

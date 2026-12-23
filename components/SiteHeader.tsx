@@ -32,19 +32,19 @@ export function SiteHeader({ language = 'en', localizedPaths = { en: '/', es: '/
 
   return (
     <header className="site-header">
-      <Link className="brand" href={language === 'es' ? '/es' : '/'} aria-label={language === 'es' ? 'Inicio de NONE32' : 'NONE32 home'}>
+      <Link prefetch={false} className="brand" href={language === 'es' ? '/es' : '/'} aria-label={language === 'es' ? 'Inicio de NONE32' : 'NONE32 home'}>
         <img src={logoUrl} alt="NONE32" width="160" height="56" />
       </Link>
       <nav className="desktop-nav" aria-label={language === 'es' ? 'Navegación principal' : 'Primary navigation'}>
-        {nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+        {nav.map(([label, href]) => <Link prefetch={false} key={href} href={href}>{label}</Link>)}
       </nav>
       <div className="header-actions">
-        <Link className="header-first-visit" href={firstVisitHref}>{firstVisitLabel}</Link>
+        <Link prefetch={false} className="header-first-visit" href={firstVisitHref}>{firstVisitLabel}</Link>
         <a className="header-book" href={book.url}>{book.button} <span aria-hidden="true">→</span></a>
         <div className="language-switch" aria-label={language === 'es' ? 'Selector de idioma' : 'Language selector'}>
-          <Link className={language === 'en' ? 'is-active' : 'is-muted'} href={localizedPaths.en} hrefLang="en" aria-current={language === 'en' ? 'page' : undefined}>EN</Link>
+          <Link prefetch={false} className={language === 'en' ? 'is-active' : 'is-muted'} href={localizedPaths.en} hrefLang="en" aria-current={language === 'en' ? 'page' : undefined}>EN</Link>
           <span aria-hidden="true">|</span>
-          <Link className={language === 'es' ? 'is-active' : 'is-muted'} href={localizedPaths.es} hrefLang="es" aria-current={language === 'es' ? 'page' : undefined}>ES</Link>
+          <Link prefetch={false} className={language === 'es' ? 'is-active' : 'is-muted'} href={localizedPaths.es} hrefLang="es" aria-current={language === 'es' ? 'page' : undefined}>ES</Link>
         </div>
       </div>
     </header>

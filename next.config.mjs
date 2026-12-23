@@ -4,6 +4,12 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp']
   },
+  async headers() {
+    return [{
+      source: '/assets/hero-5d72c64ee39a.webp',
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
+    }];
+  },
   async redirects() {
     return [
       // One canonical host for users and search engines.

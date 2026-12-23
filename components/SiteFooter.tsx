@@ -49,7 +49,7 @@ export function SiteFooter({ language = 'en' }: { language?: Language }) {
         </a>
       </div>
       <nav className="footer-nav" aria-label={language === 'es' ? 'Navegación de pie de página' : 'Footer navigation'}>
-        {nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+        {nav.map(([label, href]) => <Link prefetch={false} key={href} href={href}>{label}</Link>)}
       </nav>
       <div className="footer-bottom">
         <span>© 2026 NONE32. {language === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.'}</span>
