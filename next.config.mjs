@@ -5,7 +5,7 @@ const nextConfig = {
     formats: ['image/avif', 'image/webp']
   },
   async headers() {
-    return ['/assets/hero-5d72c64ee39a.webp', '/assets/reception-welcome-68916171ca2c.webp'].map(source => ({
+    return ['/assets/hero-5d72c64ee39a.webp', '/assets/reception-welcome-59da5de521ef.webp'].map(source => ({
       source,
       headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
     }));

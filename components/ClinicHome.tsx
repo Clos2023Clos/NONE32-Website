@@ -174,11 +174,11 @@ export function ClinicHome({ language }: { language: Language }) {
         </div>
         <div className="clinic-photo">
           <img
-            src="/assets/reception-welcome-68916171ca2c.webp"
+            src="/assets/reception-welcome-59da5de521ef.webp"
             alt={text.photoAlt}
             className="photo-cover reception-photo"
-            width="864"
-            height="1536"
+            width="1122"
+            height="1402"
             loading="lazy"
             decoding="async"
           />
