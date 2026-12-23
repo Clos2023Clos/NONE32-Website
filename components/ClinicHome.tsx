@@ -15,7 +15,7 @@ const copy = {
     headline: ['More than', 'a ', 'smile.'],
     positioning: 'Bilingual dental care in Zona Río, Tijuana',
     intro: 'Our team will explain your options, costs and expected visits before treatment.',
-    photoAlt: 'NONE32 reception at Centro Río Médica in Zona Río, Tijuana',
+    photoAlt: 'Illustration of a receptionist welcoming a patient at NONE32 in Zona Río, Tijuana',
     call: 'Call the clinic',
     reviews: 'Read our Google reviews',
     treatments: 'Treatments',
@@ -50,7 +50,7 @@ const copy = {
     headline: ['Más que', 'una ', 'sonrisa.'],
     positioning: 'Atención dental en Zona Río, Tijuana',
     intro: 'Nuestro equipo te explica tus opciones, el costo y cuántas citas podrías necesitar.',
-    photoAlt: 'Recepción de NONE32 en Centro Río Médica, Zona Río, Tijuana',
+    photoAlt: 'Ilustración de una recepcionista dando la bienvenida a un paciente en NONE32, Zona Río, Tijuana',
     call: 'Llama a la clínica',
     reviews: 'Lee nuestras reseñas en Google',
     treatments: 'Tratamientos',
@@ -174,11 +174,11 @@ export function ClinicHome({ language }: { language: Language }) {
         </div>
         <div className="clinic-photo">
           <img
-            src="/assets/none32-reception.webp"
+            src="/assets/reception-welcome-68916171ca2c.webp"
             alt={text.photoAlt}
-            className="photo-cover evening-photo"
-            width="700"
-            height="394"
+            className="photo-cover reception-photo"
+            width="864"
+            height="1536"
             loading="lazy"
             decoding="async"
           />

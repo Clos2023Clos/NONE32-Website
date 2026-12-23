@@ -95,6 +95,10 @@
   height: 100%;
 }
 
+.clinic-photo > .reception-photo {
+  object-position: 50% 34%;
+}
+
 .editorial-site .fact-grid p {
   color: #d5cbbd;
   font-size: 13px;
