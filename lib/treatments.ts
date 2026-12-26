@@ -1,3 +1,5 @@
+import { rehabilitationEn } from './rehabilitation';
+
 export type TreatmentSection = {
   eyebrow: string;
   title: string;
@@ -49,7 +51,7 @@ export const treatmentPages: Record<string, TreatmentPageData> = {
         title: 'Material matters. So does the system behind it.',
         body: [
           'Many established dental implant systems use commercially pure titanium or titanium alloys because of their long clinical history and biocompatibility. Implant quality is more than the word “titanium”: design, surface characteristics, manufacturing tolerances, genuine restorative components, documentation and long-term availability of parts also matter.',
-          'We want patients to know what implant system is being placed. As NONE32 standardizes its implant vendors, this page can also show the exact systems and component documentation used in the clinic.'
+          'We want patients to know what implant system is being placed.'
         ],
         bullets: [
           'Ask what implant system and restorative components are being used.',
@@ -413,7 +415,8 @@ export const treatmentPages: Record<string, TreatmentPageData> = {
       { label: 'American Dental Association — Dental filling options', href: 'https://www.mouthhealthy.org/all-topics-a-z/dental-filling-options' },
       { label: 'American Dental Association — Reasons to see a dentist', href: 'https://www.mouthhealthy.org/top-reasons-to-visit-dentist' }
     ]
-  }
+  },
+  [rehabilitationEn.slug]: rehabilitationEn
 };
 
 export const treatmentSlugs = Object.keys(treatmentPages);

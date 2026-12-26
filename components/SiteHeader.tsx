@@ -18,7 +18,7 @@ const navByLanguage = {
   ]
 } as const;
 
-const logoUrl = 'https://framerusercontent.com/images/KKpZfPwzmZcT7F6ex8PXATYkw4.png?height=450&width=800';
+const logoUrl = '/assets/none32-logo.png';
 
 type SiteHeaderProps = {
   language?: Language;
@@ -33,7 +33,7 @@ export function SiteHeader({ language = 'en', localizedPaths = { en: '/', es: '/
   return (
     <header className="site-header">
       <Link prefetch={false} className="brand" href={language === 'es' ? '/es' : '/'} aria-label={language === 'es' ? 'Inicio de NONE32' : 'NONE32 home'}>
-        <img src={logoUrl} alt="NONE32" width="160" height="56" />
+        <img src={logoUrl} alt="NONE32" width="160" height="90" />
       </Link>
       <nav className="desktop-nav" aria-label={language === 'es' ? 'Navegación principal' : 'Primary navigation'}>
         {nav.map(([label, href]) => <Link prefetch={false} key={href} href={href}>{label}</Link>)}

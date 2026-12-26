@@ -2,9 +2,9 @@ import Link from 'next/link';
 
 import { booking, clinicPhone, clinicPhoneHref, type Language } from '@/lib/clinic';
 
-const logoUrl = 'https://framerusercontent.com/images/KKpZfPwzmZcT7F6ex8PXATYkw4.png?height=450&width=800';
+const logoUrl = '/assets/none32-logo.png';
 
-export function SiteFooter({ language = 'en' }: { language?: Language }) {
+export function SiteFooter({ language = 'en', inquiry }: { language?: Language; inquiry?: string }) {
   const book = booking[language];
 
   const nav = language === 'es'
@@ -44,8 +44,8 @@ export function SiteFooter({ language = 'en' }: { language?: Language }) {
         </div>
       </div>
       <div className="footer-action">
-        <a href={book.url} aria-label={book.button}>
-          {language === 'es' ? <>AGENDA POR<br />WHATSAPP</> : <>BOOK ON<br />WHATSAPP</>} <span>→</span>
+        <a href={inquiry || book.url} aria-label={book.button}>
+          {language === 'es' ? <>AGENDA POR<br />WHATSAPP</> : <>BOOK ON<br />WHATSAPP</>}
         </a>
       </div>
       <nav className="footer-nav" aria-label={language === 'es' ? 'Navegación de pie de página' : 'Footer navigation'}>

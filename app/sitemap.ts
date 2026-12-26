@@ -19,12 +19,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     },
-    ...treatmentSlugs.map((slug) => ({
-      url: `${base}/treatments/${slug}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.9,
-    })),
+    ...treatmentSlugs.flatMap((slug) =>
+      ['', '/es'].map((locale) => ({
+        url: `${base}${locale}/treatments/${slug}`,
+        lastModified: now,
+        changeFrequency: 'monthly' as const,
+        priority: 0.9,
+      }))
+    ),
     {
       url: `${base}/partners`,
       lastModified: now,

@@ -1,19 +1,22 @@
 import type { Metadata } from 'next';
-import { Bodoni_Moda, Montserrat } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
+import { ClinicBehavior } from '@/components/ClinicBehavior';
 
-const bodoni = Bodoni_Moda({
-  subsets: ['latin'],
+const bodoni = localFont({
+  src: [
+    { path: './fonts/BodoniModa.woff2', style: 'normal', weight: '400 600' },
+    { path: './fonts/BodoniModa-Italic.woff2', style: 'italic', weight: '400' }
+  ],
   variable: '--font-display',
-  display: 'swap',
-  weight: ['400', '500', '600']
+  display: 'swap'
 });
 
-const montserrat = Montserrat({
-  subsets: ['latin'],
+const montserrat = localFont({
+  src: './fonts/Montserrat.woff2',
   variable: '--font-sans',
   display: 'swap',
-  weight: ['400', '500', '600', '700']
+  weight: '400 700'
 });
 
 export const metadata: Metadata = {
@@ -50,7 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <meta name="business-profile-verification" content="tzbjhI2OLtm-WwRMIvY9HlehIiUmD-gqGK6Ni8LLYBk" />
       </head>
-      <body>{children}</body>
+      <body>{children}<ClinicBehavior /></body>
     </html>
   );
 }
